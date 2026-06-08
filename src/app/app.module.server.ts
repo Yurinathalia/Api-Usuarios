@@ -1,12 +1,13 @@
 import { NgModule } from '@angular/core';
-import { provideServerRendering, withRoutes } from '@angular/ssr';
-import { App } from './app';
+import { ServerModule } from '@angular/platform-server';
 import { AppModule } from './app-module';
-import { serverRoutes } from './app.routes.server';
+import { App } from './app';
+import { USER_PORT } from './shared/tokens/tokens';
+import { UserService } from './features/users/services/services';
 
 @NgModule({
-  imports: [AppModule],
-  providers: [provideServerRendering(withRoutes(serverRoutes))],
-  bootstrap: [App],
+  imports: [AppModule, ServerModule],
+  providers: [{ provide: USER_PORT, useClass: UserService }],
+  bootstrap: [App]
 })
 export class AppServerModule {}

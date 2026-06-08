@@ -1,19 +1,22 @@
-import { NgModule, provideBrowserGlobalErrorListeners } from '@angular/core';
-import { BrowserModule, provideClientHydration, withEventReplay } from '@angular/platform-browser';
+import { NgModule } from '@angular/core';
+import { BrowserModule } from '@angular/platform-browser';
+import { HttpClientModule } from '@angular/common/http';
 
 import { App } from './app';
+import { FeaturesModule } from './features/features-module';
+import { USER_PORT } from './shared/tokens/tokens';
+import { UserService } from './features/users/services/services';
 
 @NgModule({
-  declarations: [
-    App
-  ],
+  declarations: [App],
   imports: [
-    BrowserModule
+    BrowserModule,
+    HttpClientModule,
+    FeaturesModule
   ],
   providers: [
-    provideBrowserGlobalErrorListeners(),
-    provideClientHydration(withEventReplay())
+    { provide: USER_PORT, useClass: UserService }
   ],
   bootstrap: [App]
 })
-export class AppModule { }
+export class AppModule {}
